@@ -1,21 +1,17 @@
 # Dawid Chryc QA Portfolio
 
-Phase 1 retains a development homepage while the bilingual static documents are prepared.
+This branch is for local review of the bilingual design and navigation shell. Page content, publication assets, final SEO and deployment are scheduled separately.
 
 Use Node.js 24.18.0 and npm 11.16.0. Install the committed dependency graph with `npm ci`.
 
 - `npm run dev` starts Vite at `/qa-portfolio/`.
-- `npm run build` writes to `dist/`.
-- `npm run preview` serves the production output locally.
+- `npm run build` emits four prerendered pages and a custom 404 in `dist/`.
+- `npm run preview` serves the production output locally at http://127.0.0.1:4182/qa-portfolio/ and returns HTTP 404 for missing pages.
 - `npm run lint`, `npm run typecheck`, and `npm test` verify the foundations.
+- `npx playwright install chromium` prepares the E2E browser. Run `npm run test:e2e` after the build.
+- Set `VITE_BASE=/` consistently for build, preview, and E2E to verify root hosting. Set `PORTFOLIO_EVIDENCE_DIR` to an external directory if screenshots are needed.
 
-Vite defaults to the GitHub Pages project base. Set `VITE_BASE=/` to validate a root build.
-The route catalog defines four future documents. The current build emits the retained homepage.
-Future work adds React prerendering, localized metadata, a genuine 404 and the Pages deployment workflow.
-Playwright will verify direct HTTP routes and interaction flows, axe will scan the pages in both
-themes and languages, and Lighthouse CI will report mobile results from the built site.
-
-ESLint uses the recommended JavaScript rules, type-aware TypeScript strict rules, and React Hooks checks.
+The route catalog drives both server rendering and client hydration. Page language follows the route. The not-found page uses the saved language when available and always links to both homepages. Vite injects the theme bootstrap before the stylesheet and application code.
 
 ## Returning visitors
 
