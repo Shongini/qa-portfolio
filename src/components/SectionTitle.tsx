@@ -1,3 +1,10 @@
+interface SectionTitleProps {
+  id?: string;
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+}
+
 function BrandMark({ compact = false }) {
   return (
     <div className={compact ? "leading-tight" : "leading-none"}>
@@ -13,7 +20,7 @@ function BrandMark({ compact = false }) {
 
 export { BrandMark };
 
-export function SectionTitle({ id, eyebrow, title, subtitle }) {
+export function SectionTitle({ id, eyebrow, title, subtitle }: SectionTitleProps) {
   return (
     <div id={id} className="mb-8">
       <p className="mb-2 font-mono text-xs uppercase tracking-[0.24em] text-neonBlue">{eyebrow}</p>

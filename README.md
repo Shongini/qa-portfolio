@@ -1,23 +1,26 @@
 # Dawid Chryc QA Portfolio
 
-Cyberpunk-themed QA portfolio built with React 18, Vite, Tailwind CSS, React Router, and Framer Motion.
+Phase 1 retains a development homepage while the bilingual static documents are prepared.
 
-## Setup
+Use Node.js 24.18.0 and npm 11.16.0. Install the committed dependency graph with `npm ci`.
 
-1. Install Node.js 18+ (with `npm` available in terminal).
-2. Install dependencies:
-   - `npm install`
-3. Configure EmailJS:
-   - copy `.env.example` to `.env`
-   - fill `VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID`, `VITE_EMAILJS_PUBLIC_KEY`
-4. Run local dev server:
-   - `npm run dev`
-5. Build for production:
-   - `npm run build`
+- `npm run dev` starts Vite at `/qa-portfolio/`.
+- `npm run build` writes to `dist/`.
+- `npm run preview` serves the production output locally.
+- `npm run lint`, `npm run typecheck`, and `npm test` verify the foundations.
 
-## Deployment
+Vite defaults to the GitHub Pages project base. Set `VITE_BASE=/` to validate a root build.
+The route catalog defines four future documents. The current build emits the retained homepage.
+Future work adds React prerendering, localized metadata, a genuine 404 and the Pages deployment workflow.
+Playwright will verify direct HTTP routes and interaction flows, axe will scan the pages in both
+themes and languages, and Lighthouse CI will report mobile results from the built site.
 
-- Netlify: uses `netlify.toml`
-- Vercel: uses `vercel.json`
+ESLint uses the recommended JavaScript rules, type-aware TypeScript strict rules, and React Hooks checks.
 
-Both platforms should work with standard Vite build output (`dist`).
+## Returning visitors
+
+Before the first static release, verify whether the former service worker is active on each old origin.
+Where a worker is still installed, serve a reviewed retirement worker at its exact previous script URL
+and scope. It should unregister its own registration and remove only caches confirmed to belong to the
+portfolio. Verify the migration with a browser profile that previously loaded the old deployment.
+The former custom domain, if active, needs its own migration because workers are scoped to their origin.

@@ -1,41 +1,41 @@
 import {
-  FaCode,
-  FaCodeBranch,
-  FaDatabase,
-  FaRobot,
-  FaServer,
-  FaTools
-} from "react-icons/fa";
+  Code,
+  GitBranch,
+  Database,
+  Bot,
+  Server,
+  Wrench
+} from "lucide-react";
 
 export const techStackCategories = [
   {
     title: "Automation Testing",
-    icon: FaRobot,
+    icon: Bot,
     items: ["Selenium", "Robot Framework", "Playwright"]
   },
   {
     title: "API Testing",
-    icon: FaCodeBranch,
+    icon: GitBranch,
     items: ["Postman", "SoapUI", "GraphQL"]
   },
   {
     title: "Programming & Scripting",
-    icon: FaCode,
+    icon: Code,
     items: ["Python", "Groovy", "SQL", "Bash / Linux CLI"]
   },
   {
     title: "Messaging & Data",
-    icon: FaDatabase,
+    icon: Database,
     items: ["SQL", "Kafka", "RabbitMQ", "ElasticSearch"]
   },
   {
     title: "CI/CD & QA Tools",
-    icon: FaTools,
+    icon: Wrench,
     items: ["Jenkins", "GitLab", "Jira", "Xray", "Confluence"]
   },
   {
     title: "Monitoring & Infrastructure",
-    icon: FaServer,
+    icon: Server,
     items: ["Kibana", "Grafana", "DevTools", "Kubernetes"]
   }
 ];
@@ -96,23 +96,5 @@ export const projects = [
     description: "Python project for managing event information and guest lists, showing practical scripting and data organization.",
     github: "https://github.com/Shongini/New-Years-Event",
     demo: "https://github.com/Shongini/New-Years-Event"
-  }
-];
-
-export const blogPosts = [
-  {
-    title: "How I Build Reliable QA Pipelines",
-    excerpt: "A practical flow for moving from manual checks to repeatable CI quality gates.",
-    date: "2026-04-01"
-  },
-  {
-    title: "Selenium + API Strategy That Actually Scales",
-    excerpt: "Balancing E2E and service-level tests to reduce flakes and speed up releases.",
-    date: "2026-03-18"
-  },
-  {
-    title: "Validation Mindset in Modern Software Teams",
-    excerpt: "What pharma validation taught me about risk-based testing in product teams.",
-    date: "2026-02-27"
   }
 ];

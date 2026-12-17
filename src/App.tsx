@@ -1,113 +1,11 @@
-import { motion } from "framer-motion";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { FaEnvelope, FaGithub, FaLinkedin } from "react-icons/fa";
+import { Mail } from "lucide-react";
 import { BrandMark, SectionTitle } from "./components/SectionTitle";
 import { experience, projects, techStackCategories } from "./data";
 
-const sectionAnim = {
-  hidden: { opacity: 0, y: 24 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.45 } }
-};
-
 function App() {
-  const formRef = useRef(null);
-  const [status, setStatus] = useState("");
-  const [showGithubAvatar, setShowGithubAvatar] = useState(true);
-  const [stylizedAvatarSrc, setStylizedAvatarSrc] = useState("");
-  const [canUseStylizedAvatar, setCanUseStylizedAvatar] = useState(false);
-  const year = useMemo(() => new Date().getFullYear(), []);
+  const year = new Date().getFullYear();
   const featuredTechStack = techStackCategories.slice(0, 2);
   const supportingTechStack = techStackCategories.slice(2);
-
-  useEffect(() => {
-    const avatarSources = [
-      "/avatar-1600.webp.png",
-      "/avatar-1600.webp",
-      "https://i.postimg.cc/FR4wLGw6/Chat-GPT-Image-9-lut-2026-13-57-38.png"
-    ];
-
-    let isMounted = true;
-
-    const tryLoadAvatar = (index = 0) => {
-      if (index >= avatarSources.length) {
-        if (isMounted) {
-          setCanUseStylizedAvatar(false);
-        }
-        return;
-      }
-
-      const candidateSrc = avatarSources[index];
-      const testImage = new Image();
-      testImage.src = candidateSrc;
-
-      testImage.onload = () => {
-        // Avoid visibly pixelated avatars by requiring enough source resolution.
-        if (!isMounted) return;
-        if (testImage.naturalWidth >= 1000) {
-          setStylizedAvatarSrc(candidateSrc);
-          setCanUseStylizedAvatar(true);
-          return;
-        }
-        tryLoadAvatar(index + 1);
-      };
-
-      testImage.onerror = () => {
-        if (!isMounted) return;
-        tryLoadAvatar(index + 1);
-      };
-    };
-
-    tryLoadAvatar();
-
-    return () => {
-      isMounted = false;
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!canUseStylizedAvatar) return undefined;
-
-    const switchAvatar = setInterval(() => {
-      setShowGithubAvatar((prev) => !prev);
-    }, 4000);
-
-    return () => clearInterval(switchAvatar);
-  }, [canUseStylizedAvatar]);
-
-  const sendEmail = async (event) => {
-    event.preventDefault();
-    if (!formRef.current) return;
-    setStatus("Sending...");
-
-    const formData = new FormData(formRef.current);
-    const fromName = formData.get("from_name");
-    const replyTo = formData.get("reply_to");
-    const message = formData.get("message");
-
-    try {
-      const response = await fetch("https://formsubmit.co/ajax/dawid.chryc.99@gmail.com", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json"
-        },
-        body: JSON.stringify({
-          name: fromName,
-          email: replyTo,
-          message
-        })
-      });
-
-      if (!response.ok) {
-        throw new Error("Could not send message");
-      }
-
-      setStatus("Message sent. Thank you!");
-      formRef.current.reset();
-    } catch {
-      setStatus("Could not send message yet. Please try again later.");
-    }
-  };
 
   return (
     <div className="min-h-screen bg-bg text-slate-100">
@@ -136,11 +34,8 @@ function App() {
       </header>
 
       <main className="relative z-10 mx-auto flex max-w-6xl flex-col gap-20 px-4 pb-16 pt-10 md:ml-56 md:max-w-none md:px-8 md:pt-16">
-        <motion.section
-          initial="hidden"
-          animate="show"
-          variants={sectionAnim}
-          className="grid items-center gap-8 rounded-2xl border border-slate-800 bg-card/80 p-6 shadow-neon md:grid-cols-[1.25fr_1fr] md:p-10"
+        <section
+          className="rounded-2xl border border-slate-800 bg-card/80 p-6 shadow-neon md:p-10"
         >
           <div>
             <p className="mb-3 inline-block rounded-full border border-neonPurple/50 px-3 py-1 font-mono text-xs uppercase tracking-widest text-neonPurple">
@@ -170,28 +65,9 @@ function App() {
               Hire Me
             </a>
           </div>
-          <div className="relative mx-auto aspect-square w-full max-w-xs overflow-hidden rounded-2xl border border-neonPurple/40 shadow-purple">
-            <img
-              src="https://github.com/Shongini.png?size=800"
-              srcSet="
-                https://github.com/Shongini.png?size=400 400w,
-                https://github.com/Shongini.png?size=800 800w
-              "
-              sizes="(max-width: 768px) 100vw, 320px"
-              alt="Dawid Chryc portrait from GitHub"
-              loading="eager"
-              className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${showGithubAvatar || !canUseStylizedAvatar ? "opacity-100" : "opacity-0"}`}
-            />
-            <img
-              src={stylizedAvatarSrc}
-              alt="Dawid Chryc portrait stylized"
-              loading="eager"
-              className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${!showGithubAvatar && canUseStylizedAvatar ? "opacity-100" : "opacity-0"}`}
-            />
-          </div>
-        </motion.section>
+        </section>
 
-        <motion.section id="skills" initial="hidden" whileInView="show" viewport={{ once: true }} variants={sectionAnim}>
+        <section id="skills">
           <SectionTitle
             eyebrow="Core Toolkit"
             title="Tech Stack"
@@ -258,9 +134,9 @@ function App() {
               ))}
             </div>
           </div>
-        </motion.section>
+        </section>
 
-        <motion.section id="experience" initial="hidden" whileInView="show" viewport={{ once: true }} variants={sectionAnim}>
+        <section id="experience">
           <SectionTitle
             eyebrow="Journey"
             title="Experience Timeline"
@@ -284,9 +160,9 @@ function App() {
               </div>
             ))}
           </div>
-        </motion.section>
+        </section>
 
-        <motion.section id="projects" initial="hidden" whileInView="show" viewport={{ once: true }} variants={sectionAnim}>
+        <section id="projects">
           <SectionTitle
             eyebrow="Builds"
             title="Featured Projects"
@@ -298,70 +174,40 @@ function App() {
                 <h3 className="font-display text-lg font-semibold tracking-wide text-white">{project.title}</h3>
                 <p className="mt-3 text-sm text-slate-300">{project.description}</p>
                 <div className="mt-5 flex gap-3 text-sm">
-                  <a className="text-neonBlue hover:text-white" href={project.github} target="_blank" rel="noreferrer">
+                  <a className="text-neonBlue hover:text-white" href={project.github} target="_blank" rel="noopener noreferrer">
                     GitHub
                   </a>
-                  <a className="text-neonPurple hover:text-white" href={project.demo} target="_blank" rel="noreferrer">
+                  <a className="text-neonPurple hover:text-white" href={project.demo} target="_blank" rel="noopener noreferrer">
                     Demo
                   </a>
                 </div>
               </article>
             ))}
           </div>
-        </motion.section>
+        </section>
 
-        <motion.section id="contact" initial="hidden" whileInView="show" viewport={{ once: true }} variants={sectionAnim}>
+        <section id="contact">
           <SectionTitle
             eyebrow="Connect"
             title="Contact"
             subtitle="Looking for a QA specialist to improve your release confidence? Let us talk."
           />
-          <div className="grid gap-6 md:grid-cols-2">
-            <form ref={formRef} onSubmit={sendEmail} className="space-y-3 rounded-xl border border-slate-800 bg-card p-5">
-              <input
-                className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm outline-none focus:border-neonBlue"
-                name="from_name"
-                placeholder="Your Name"
-                required
-              />
-              <input
-                className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm outline-none focus:border-neonBlue"
-                name="reply_to"
-                type="email"
-                placeholder="Your Email"
-                required
-              />
-              <textarea
-                className="min-h-28 w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm outline-none focus:border-neonBlue"
-                name="message"
-                placeholder="Your message..."
-                required
-              />
-              <button type="submit" className="rounded-lg bg-neonPurple px-4 py-2 font-mono text-sm font-semibold uppercase tracking-wider text-white hover:shadow-purple">
-                Send Message
-              </button>
-              <p className="text-xs text-slate-400">{status}</p>
-            </form>
-
-            <div className="rounded-xl border border-slate-800 bg-card p-5">
-              <p className="text-sm text-slate-300">Find me online and download my CV:</p>
-              <div className="mt-4 space-y-3 text-sm">
-                <a href="mailto:dawid.chryc.99@gmail.com" className="flex items-center gap-2 text-neonBlue hover:text-white">
-                  <FaEnvelope /> Email
-                </a>
-                <a href="https://www.linkedin.com/in/dawid-c-2aa79521b/" target="_blank" rel="noreferrer" className="flex items-center gap-2 text-neonBlue hover:text-white">
-                  <FaLinkedin /> LinkedIn
-                </a>
-                <a href="https://github.com/Shongini" target="_blank" rel="noreferrer" className="flex items-center gap-2 text-neonBlue hover:text-white">
-                  <FaGithub /> GitHub
-                </a>
-                <a href="/Chryc-Dawid-CV.pdf" download className="inline-block rounded-lg border border-neonGreen/50 px-4 py-2 text-neonGreen hover:bg-neonGreen/10">
-                  Download CV
-                </a>
-              </div>
+          <div className="rounded-xl border border-slate-800 bg-card p-5">
+            <p className="text-sm text-slate-300">Find me online:</p>
+            <div className="mt-4 space-y-3 text-sm">
+              <a href="mailto:dawid.chryc.99@gmail.com" className="flex items-center gap-2 text-neonBlue hover:text-white">
+                <Mail aria-hidden="true" size={16} /> Email
+              </a>
+              <a href="https://www.linkedin.com/in/dawid-c-2aa79521b/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-neonBlue hover:text-white">
+                LinkedIn
+              </a>
+              <a href="https://github.com/Shongini" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-neonBlue hover:text-white">
+                GitHub
+              </a>
+              <span>CV temporarily unavailable</span>
             </div>
           </div>
-        </motion.section>
+        </section>
       </main>
 
       <footer className="relative z-10 border-t border-slate-800 py-6 text-center font-mono text-xs text-slate-500 md:ml-56">
