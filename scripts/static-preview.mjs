@@ -6,7 +6,7 @@ import { extname, resolve, sep } from "node:path";
 const root = resolve("dist");
 const base = process.env.VITE_BASE === "/" ? "/" : "/qa-portfolio/";
 const types = new Map([
-  [".pdf", "application/pdf"],
+  [".pdf", "application/pdf"], [".ico", "image/x-icon"], [".xml", "application/xml; charset=utf-8"], [".txt", "text/plain; charset=utf-8"],
   [".html", "text/html; charset=utf-8"], [".css", "text/css"], [".js", "text/javascript"],
   [".woff2", "font/woff2"], [".woff", "font/woff"], [".svg", "image/svg+xml"], [".avif", "image/avif"], [".webp", "image/webp"], [".jpg", "image/jpeg"], [".png", "image/png"],
 ]);

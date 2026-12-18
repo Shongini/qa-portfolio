@@ -1,4 +1,4 @@
-﻿import { AlertCircle, BookOpen, ChartNoAxesColumn, Check, CodeXml, FlaskConical, Images, Layers, Network, Route, Search, ShieldCheck, Target, Workflow, Wrench } from "lucide-react";
+import { AlertCircle, BookOpen, ChartNoAxesColumn, Check, CodeXml, FlaskConical, Images, Layers, Network, Route, Search, ShieldCheck, Target, Workflow, Wrench } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { caseLists, caseSections, metrics, roadmap } from "../case-study";
@@ -42,7 +42,7 @@ function CaseHero({ locale, base }: Localized) {
         <p>{translate(locale, "cs.hero.privateNote")}</p>
         <a className="button button-primary" href={featuredProject.website} target="_blank" rel="noopener noreferrer">{translate(locale, "cs.hero.website")}<span className="sr-only"> {translate(locale, "ui.externalNewTab")}</span></a>
       </div>
-      <div className="project-window case-hero-window"><div className="window-bar" aria-hidden="true"><i /><i /><i /></div><ImageLightbox locale={locale} base={base} kind="vela" /></div>
+      <div className="project-window case-hero-window"><div className="window-bar" aria-hidden="true"><i /><i /><i /></div><ImageLightbox locale={locale} base={base} kind="vela" eager /></div>
     </div>
   </header>;
 }

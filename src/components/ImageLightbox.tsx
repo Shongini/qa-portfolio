@@ -32,7 +32,7 @@ const galleryImages = [
   })),
 ] as const satisfies readonly [LightboxImage, ...LightboxImage[]];
 
-function Lightbox({ locale, base, items }: { locale: Locale; base: string; items: readonly [LightboxImage, ...LightboxImage[]] }) {
+function Lightbox({ locale, base, items, eager = false }: { locale: Locale; base: string; eager?: boolean; items: readonly [LightboxImage, ...LightboxImage[]] }) {
   const captionId = useId();
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement | null>(null);
@@ -55,7 +55,7 @@ function Lightbox({ locale, base, items }: { locale: Locale; base: string; items
       }}>
         <picture>
           <source srcSet={`${base}${image.thumbnail}.webp`} type="image/webp" />
-          <img src={`${base}${image.thumbnail}.jpg`} width={image.width} height={image.height} loading="lazy" alt={translate(locale, image.alt)} />
+          <img src={`${base}${image.thumbnail}.jpg`} width={image.width} height={image.height} loading={eager ? "eager" : "lazy"} {...(eager ? {fetchpriority: "high"} : {})} alt={translate(locale, image.alt)} />
         </picture>
         <span className="image-enlarge" aria-hidden="true"><Maximize2 size={20} /></span>
       </button>;
@@ -91,8 +91,8 @@ function Lightbox({ locale, base, items }: { locale: Locale; base: string; items
   </>;
 }
 
-export function ImageLightbox({ locale, base, kind }: { locale: Locale; base: string; kind: keyof typeof images }) {
-  return <Lightbox locale={locale} base={base} items={[images[kind]]} />;
+export function ImageLightbox({ locale, base, kind, eager = false }: { locale: Locale; base: string; kind: keyof typeof images; eager?: boolean }) {
+  return <Lightbox locale={locale} base={base} items={[images[kind]]} eager={eager} />;
 }
 
 export function CaseScreenshotGallery({ locale, base }: { locale: Locale; base: string }) {

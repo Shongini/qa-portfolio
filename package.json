@@ -10,7 +10,8 @@
     "lint": "eslint . --max-warnings=0",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "build:release": "vite build && vite build --ssr src/prerender.tsx --outDir .cache/prerender && node scripts/prerender.mjs --release"
   },
   "dependencies": {
     "@fontsource/inter": "5.3.2",

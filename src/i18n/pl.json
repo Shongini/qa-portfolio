@@ -447,5 +447,7 @@
   "cs.arch.diagram.provider": "Dostawca cen oparty na HTTP",
   "cs.arch.diagram.snapshots": "Migawki cen",
   "cs.arch.diagram.events": "Zdarzenia spadku ceny",
-  "cs.arch.diagram.notifications": "Powiadomienia w aplikacji"
+  "cs.arch.diagram.notifications": "Powiadomienia w aplikacji",
+  "meta.og.imageAlt": "Dawid Chryc — Inżynier Jakości i Automatyzacji AI",
+  "meta.og.siteName": "Dawid Chryc"
 }

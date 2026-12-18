@@ -28,7 +28,7 @@ function Hero({ locale, base }: Localized & { base: string }) {
     </div>
     <figure className="portrait"><picture>
       {(["avif", "webp"] as const).map((ext) => <source key={ext} type={`image/${ext}`} srcSet={sources(ext)} sizes={sizes} />)}
-      <img src={`${base}portraits/dawid-600.jpg`} srcSet={sources("jpg")} sizes={sizes} alt={translate(locale, "hero.portraitAlt")} width={1200} height={1599} />
+      <img {...{ fetchpriority: "high" }} src={`${base}portraits/dawid-600.jpg`} srcSet={sources("jpg")} sizes={sizes} alt={translate(locale, "hero.portraitAlt")} width={1200} height={1599} />
     </picture><figcaption>{translate(locale, "hero.portraitCaption")}</figcaption></figure>
   </Container></section>;
 }

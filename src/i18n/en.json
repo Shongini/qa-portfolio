@@ -447,5 +447,7 @@
   "cs.arch.diagram.provider": "HTTP-based price provider",
   "cs.arch.diagram.snapshots": "Price snapshots",
   "cs.arch.diagram.events": "Price-drop events",
-  "cs.arch.diagram.notifications": "In-app notifications"
+  "cs.arch.diagram.notifications": "In-app notifications",
+  "meta.og.imageAlt": "Dawid Chryc — QA Engineer & AI-Assisted Engineering",
+  "meta.og.siteName": "Dawid Chryc"
 }
