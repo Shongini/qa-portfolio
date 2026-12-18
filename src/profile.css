@@ -91,6 +91,11 @@
 }
 /* Adapt the card columns to the reader's text size as well as the viewport. */
 #skills { container: skills-layout / inline-size; }
+#home { container: hero-layout / inline-size; }
+@container hero-layout (width < 48rem) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .portrait { order: -1; width: min(100%, 360px); margin-top: 0; }
+}
 @container skills-layout (width < 64rem) {
   .skill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

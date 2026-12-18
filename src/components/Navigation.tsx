@@ -2,17 +2,19 @@ import { ArrowUp, Download, Menu, Moon, Sun, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { MouseEvent, ReactNode } from "react";
 import { translate } from "../i18n";
-import { activeSection, navSection, navSections, sections, HEADER_HEIGHT } from "../navigation";
+import { currentSection, navSection, navSections, sections, HEADER_HEIGHT } from "../navigation";
 import type { NavSection } from "../navigation";
 import { languageKey, readPreference, resolveTheme, storePreference, themeKey } from "../preferences";
 import { routeFor, withBase } from "../routing";
 import type { Locale, RouteDefinition } from "../routing";
-import { Button, Container, IconButton } from "./Primitives";
+import { Button, Container, IconButton, trapDialogTab } from "./Primitives";
 
 export interface NavigationProps {
   route: RouteDefinition;
   base: string;
 }
+
+declare const __CV_AVAILABLE__: Record<Locale, boolean>;
 
 export function BrandMark({ route, base }: NavigationProps) {
   return <a className="brand" href={withBase(base, routeFor("home", route.locale), "#home")} aria-label={`${translate(route.locale, "brand.wordmark")} ${translate(route.locale, "brand.name")}`}>
@@ -43,13 +45,14 @@ function ThemeToggle({ locale, light, toggle }: { locale: Locale; light: boolean
 
 export function CvDownload({ locale, base, primary = false }: { locale: Locale; base: string; primary?: boolean }) {
   const filename = `Dawid-Chryc-CV-${locale.toUpperCase()}.pdf`;
+  if (!__CV_AVAILABLE__[locale]) return <span className="cv-unavailable"><Download size={16} strokeWidth={1.5} aria-hidden="true" />{translate(locale, "ui.cv.unavailable")}</span>;
   return <a className={`button cv-download${primary ? " button-primary" : ""}`} href={`${base}cv/${filename}`} download={filename}>
     <Download size={16} strokeWidth={1.5} aria-hidden="true" />{translate(locale, primary ? "hero.ctaPrimary" : "ui.cv.download")}
   </a>;
 }
 
 export function SkipLink({ locale }: { locale: Locale }) {
-  return <a className="skip-link" href="#main">{translate(locale, "ui.skip")}</a>;
+  return <a className="skip-link" href="#main" tabIndex={0}>{translate(locale, "ui.skip")}</a>;
 }
 
 export function BackToTop({ locale }: { locale: Locale }) {
@@ -91,7 +94,7 @@ function MobileDrawer({ locale, base, children, controls }: { locale: Locale; ba
       }}>
       <Menu size={24} strokeWidth={1.5} aria-hidden="true" />
     </button>
-    <dialog id="mobile-menu" className="drawer" ref={dialog} aria-label={translate(locale, "ui.nav.mainAria")}
+    <dialog id="mobile-menu" className="drawer" ref={dialog} aria-label={translate(locale, "ui.nav.mainAria")} onKeyDown={trapDialogTab}
       onClose={() => {
         setOpen(false);
         if (trigger.current?.getClientRects().length) trigger.current.focus();
@@ -116,6 +119,8 @@ export function Navbar({ route, base }: NavigationProps) {
   const [theme, setTheme] = useState<"dark" | "light">("dark");
   const header = useRef<HTMLElement>(null);
   const navigationLock = useRef<number | null>(null);
+  const pinnedScroll = useRef<number | null>(null);
+  const initialized = useRef(false);
   const unlock = useRef<number>();
   const { locale } = route;
 
@@ -149,29 +154,46 @@ export function Navbar({ route, base }: NavigationProps) {
     let disposed = false;
     const update = () => {
       frame = 0;
+      if (!initialized.current) return;
       if (navigationLock.current !== null) {
         if (Math.abs(window.scrollY - navigationLock.current) <= 2) {
+          pinnedScroll.current = window.scrollY;
           window.clearTimeout(unlock.current);
           navigationLock.current = null;
         }
         return;
       }
+      if (pinnedScroll.current !== null) {
+        if (Math.abs(window.scrollY - pinnedScroll.current) <= 2) return;
+        pinnedScroll.current = null;
+      }
       const tops = sections.flatMap((section) => {
         const element = document.getElementById(section);
         return element ? [{ section, top: element.getBoundingClientRect().top }] : [];
       });
-      setActive(activeSection(window.scrollY, window.innerHeight, document.documentElement.scrollHeight - window.innerHeight, tops));
+      const current = currentSection(window.scrollY, window.innerHeight, document.documentElement.scrollHeight - window.innerHeight, tops);
+      setActive(current === "home" ? current : navSection(current));
+      if ((current !== "home" || window.location.hash) && window.location.hash !== `#${current}`) window.history.replaceState(null, "", `#${current}`);
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
     const syncHash = () => {
       const hash = window.location.hash.slice(1);
       const section = sections.find((id) => id === hash);
+      navigationLock.current = null;
+      pinnedScroll.current = null;
+      window.clearTimeout(unlock.current);
       if (section) {
         document.getElementById(section)?.scrollIntoView({ behavior: "instant" });
         setActive(navSection(section));
+        pinnedScroll.current = window.scrollY;
+      } else if (hash === "home") {
+        window.scrollTo({ top: 0, behavior: "instant" });
+        setActive("home");
+        pinnedScroll.current = window.scrollY;
       } else {
         schedule();
       }
+      initialized.current = true;
     };
     void document.fonts.ready.then(() => { if (!disposed) syncHash(); });
     window.addEventListener("scroll", schedule, { passive: true });
@@ -180,6 +202,7 @@ export function Navbar({ route, base }: NavigationProps) {
     schedule();
     return () => {
       disposed = true;
+      initialized.current = false;
       cancelAnimationFrame(frame);
       window.clearTimeout(unlock.current);
       window.removeEventListener("scroll", schedule);
@@ -195,13 +218,16 @@ export function Navbar({ route, base }: NavigationProps) {
     event.preventDefault();
     if (window.location.hash !== `#${id}`) window.history.pushState(null, "", `#${id}`);
     setActive(id);
+    pinnedScroll.current = null;
     const top = Math.min(document.documentElement.scrollHeight - window.innerHeight,
       Math.max(0, target.getBoundingClientRect().top + window.scrollY - HEADER_HEIGHT));
-    navigationLock.current = top;
+    const behavior = motionBehavior();
+    navigationLock.current = behavior === "instant" ? null : top;
     window.clearTimeout(unlock.current);
     unlock.current = window.setTimeout(() => { navigationLock.current = null; }, 1200);
     if (!inDrawer) target.focus({ preventScroll: true });
-    window.scrollTo({ top, behavior: motionBehavior() });
+    window.scrollTo({ top, behavior });
+    if (behavior === "instant") pinnedScroll.current = window.scrollY;
   }
 
   const links = (inDrawer: boolean) => <nav aria-label={translate(locale, "ui.nav.mainAria")} className={inDrawer ? "drawer-links" : "desktop-links"}>

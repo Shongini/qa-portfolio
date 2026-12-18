@@ -18,6 +18,7 @@
   "ui.theme.toDark": "Switch to dark mode",
   "ui.theme.toLight": "Switch to light mode",
   "ui.cv.download": "Download CV",
+  "ui.cv.unavailable": "CV temporarily unavailable",
   "ui.backToTop": "Back to top",
   "brand.name": "Dawid Chryc",
   "brand.headline": "QA Engineer & AI-Assisted Engineering",

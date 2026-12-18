@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
 import { translate } from "../i18n";
 import type { TranslationKey } from "../i18n";
 import type { Locale } from "../routing";
+import { trapDialogTab } from "./Primitives";
 
 type LightboxImage = {
   thumbnail: string;
@@ -64,6 +65,7 @@ function Lightbox({ locale, base, items, eager = false }: { locale: Locale; base
     <dialog ref={dialog} className="image-dialog" data-gallery={gallery || undefined} aria-modal="true" aria-labelledby={captionId}
       onClick={(event) => { if (event.target === event.currentTarget) dialog.current?.close(); }}
       onKeyDown={(event) => {
+        trapDialogTab(event);
         if (!gallery) return;
         if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
           event.preventDefault();

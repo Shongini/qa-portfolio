@@ -47,6 +47,9 @@ h3 { font-size: clamp(1.25rem, calc(1.1rem + .4vw), 1.5rem); line-height: 1.25; 
 .button-primary:hover, .button-primary:active { background: var(--accent-strong-hover); color: white; }
 .button.icon-button { border-color: transparent; width: 36px; min-height: 36px; padding: 0; }
 .cv-download { text-decoration: none; }
+.cv-unavailable { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding-inline: 8px; color: var(--text-secondary); font-size: .875rem; }
+.cv-unavailable svg { flex-shrink: 0; }
+.desktop-cv .cv-unavailable { min-height: 36px; }
 .desktop-cv .cv-download { min-height: 36px; padding-inline: 8px; font-size: .875rem; white-space: nowrap; }
 .language { display: flex; align-items: center; gap: 4px; font-size: .9375rem; font-weight: 500; }
 .language > * { min-width: 24px; min-height: 32px; display: inline-grid; place-items: center; }
@@ -61,6 +64,7 @@ h3 { font-size: clamp(1.25rem, calc(1.1rem + .4vw), 1.5rem); line-height: 1.25; 
 .drawer-links a { min-height: 52px; display: flex; align-items: center; font: 700 1.5rem/1.2 Manrope, system-ui, sans-serif; }
 .drawer-controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; border-top: 1px solid var(--border-default); padding-top: 16px; }
 .drawer-controls .cv-download { width: 100%; }
+.drawer-controls .cv-unavailable { width: 100%; }
 
 .skip-link { position: fixed; z-index: 20; inset: 8px auto auto 8px; padding: 8px 16px; background: var(--bg-secondary); translate: 0 -200%; }
 .skip-link:focus { translate: none; }

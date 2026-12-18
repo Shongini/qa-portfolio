@@ -17,6 +17,7 @@ for (const route of routes) {
       expect(await response?.text()).toContain("<h1>");
       await expect(page.locator("html")).toHaveAttribute("lang", route.locale);
       await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+      await page.evaluate(() => document.fonts.ready.then(() => undefined));
       await page.reload();
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
       const { violations } = await new AxeBuilder({ page }).analyze();
@@ -115,7 +116,11 @@ for (const locale of ["en", "pl"]) {
 }
 
 for (const locale of ["en", "pl"]) {
-  test(`shell reflow and fonts in ${locale}`, async ({ page }) => {
+  test(`shell reflow and fonts in ${locale}`, async ({ page, browserName }) => {
+    const loadedFonts = new Set<string>();
+    page.on("requestfinished", (request) => {
+      if (request.url().endsWith(".woff2")) loadedFonts.add(request.url());
+    });
     await page.goto(locale === "en" ? "./" : "pl/");
     for (const width of [320, 375, 390, 768, 834, 1024, 1280, 1440, 1920, 3440]) {
       await page.setViewportSize({ width, height: 900 });
@@ -125,9 +130,18 @@ for (const locale of ["en", "pl"]) {
     const fonts = await page.evaluate(async () => {
       const text = "\u0104\u0105\u0106\u0107\u0118\u0119\u0141\u0142\u0143\u0144\u00d3\u00f3\u015a\u015b\u0179\u017a\u017b\u017c";
       const declarations = ['600 20px Manrope', '700 24px Manrope', '400 16px Inter', '500 16px Inter', '500 12px "JetBrains Mono"'];
-      return Promise.all(declarations.map(async (font) => (await document.fonts.load(font, text)).length));
+      return Promise.all(declarations.map(async (font) => {
+        const faces = await document.fonts.load(font, text);
+        return { count: faces.length, ready: document.fonts.check(font, text) };
+      }));
     });
-    expect(fonts.every((count) => count >= 2)).toBe(true);
+    // WebKit can expose a single combined face even when both Unicode subsets load.
+    expect(fonts.every(({ count, ready }) => ready && count >= (browserName === "webkit" ? 1 : 2))).toBe(true);
+    for (const [family, weight] of [["manrope", 600], ["manrope", 700], ["inter", 400], ["inter", 500], ["jetbrains-mono", 500]] as const) {
+      for (const subset of ["latin", "latin-ext"]) {
+        expect([...loadedFonts].some((url) => url.includes(`${family}-${subset}-${String(weight)}-normal-`))).toBe(true);
+      }
+    }
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.addStyleTag({ content: "html { font-size: 200%; }" });
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(1280);
