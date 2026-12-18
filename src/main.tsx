@@ -4,6 +4,7 @@ import App, { NotFound } from "./App";
 import { resolveRoute } from "./routing";
 import "./fonts";
 import "./index.css";
+import "./profile.css";
 
 const root = document.getElementById("root");
 if (!root) throw new Error("Missing portfolio root");

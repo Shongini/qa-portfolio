@@ -1,6 +1,6 @@
 # Dawid Chryc QA Portfolio
 
-This branch is for local review of the bilingual design and navigation shell. Page content, publication assets, final SEO and deployment are scheduled separately.
+The bilingual homepage includes the professional profile, highlights, About, experience timeline and Skills v3 grid. Later homepage sections and the case study are reserved for subsequent phases. Publication assets, final SEO and deployment are pending.
 
 Use Node.js 24.18.0 and npm 11.16.0. Install the committed dependency graph with `npm ci`.
 

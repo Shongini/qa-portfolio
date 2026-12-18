@@ -1,5 +1,5 @@
-import en from "./en.json";
-import pl from "./pl.json";
+import en from "./en.json" with { type: "json" };
+import pl from "./pl.json" with { type: "json" };
 import type { Locale } from "../routing";
 
 export type TranslationKey = keyof typeof en;

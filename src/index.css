@@ -44,9 +44,10 @@ h3 { font-size: clamp(1.25rem, calc(1.1rem + .4vw), 1.5rem); line-height: 1.25; 
 .button:hover, .button:active { background: var(--surface-hover); }
 .button:disabled { opacity: .5; }
 .button-primary { background: var(--accent-strong); color: white; border-color: transparent; }
-.button-primary:hover, .button-primary:active { background: var(--accent-strong-hover); }
+.button-primary:hover, .button-primary:active { background: var(--accent-strong-hover); color: white; }
 .button.icon-button { border-color: transparent; width: 36px; min-height: 36px; padding: 0; }
-.cv-unavailable { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 4px 8px; color: var(--text-secondary); font-size: .875rem; line-height: 1.35; }
+.cv-download { text-decoration: none; }
+.desktop-cv .cv-download { min-height: 36px; padding-inline: 8px; font-size: .875rem; white-space: nowrap; }
 .language { display: flex; align-items: center; gap: 4px; font-size: .9375rem; font-weight: 500; }
 .language > * { min-width: 24px; min-height: 32px; display: inline-grid; place-items: center; }
 .language [aria-current] { color: var(--accent); }
@@ -59,7 +60,7 @@ h3 { font-size: clamp(1.25rem, calc(1.1rem + .4vw), 1.5rem); line-height: 1.25; 
 .drawer-links { display: grid; padding: 20px 0; }
 .drawer-links a { min-height: 52px; display: flex; align-items: center; font: 700 1.5rem/1.2 Manrope, system-ui, sans-serif; }
 .drawer-controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; border-top: 1px solid var(--border-default); padding-top: 16px; }
-.drawer-controls .cv-unavailable { width: 100%; padding-inline: 0; }
+.drawer-controls .cv-download { width: 100%; }
 
 .skip-link { position: fixed; z-index: 20; inset: 8px auto auto 8px; padding: 8px 16px; background: var(--bg-secondary); translate: 0 -200%; }
 .skip-link:focus { translate: none; }
@@ -99,12 +100,8 @@ h3 { font-size: clamp(1.25rem, calc(1.1rem + .4vw), 1.5rem); line-height: 1.25; 
   .desktop-links { display: flex; align-items: center; justify-content: center; gap: clamp(9px, 1.15vw, 20px); }
   .desktop-links a { font-size: .9375rem; font-weight: 500; min-height: 36px; display: grid; align-items: center; }
   .header-controls { margin-inline-start: 0; gap: 8px; }
-  .header-controls .cv-unavailable { max-width: 128px; }
   .desktop-cv { display: inline-flex; }
   .button.menu-trigger { display: none; }
-}
-@container shell-header (width >= 80rem) {
-  .header-controls .cv-unavailable { max-width: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0s !important; scroll-behavior: auto !important; }

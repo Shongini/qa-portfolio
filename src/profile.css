@@ -1,0 +1,101 @@
+/* Professional profile */
+.profile-section { padding-block: var(--section-padding); border-top: 1px solid var(--border-default); }
+.profile-section h2 { margin-bottom: 24px; }
+.hero-grid { display: grid; gap: 32px; align-items: start; padding-block: 48px; }
+.hero-copy { min-width: 0; }
+.hero-copy h1 { margin-block: 16px; }
+.hero-copy .headline { display: block; text-wrap: balance; }
+.hero-copy > p { max-width: 65ch; }
+.hero-status, .role-heading span, .social-links, .hero-actions, .highlights li, .role-heading, .role-tags { display: flex; align-items: center; gap: 8px; }
+.hero-status { align-items: flex-start; flex-direction: column; font: 500 .75rem/1.6 "JetBrains Mono", monospace; color: var(--text-secondary); }
+.hero-status span { display: inline-flex; gap: 8px; align-items: center; }
+.hero-status > :last-child { text-transform: uppercase; }
+.tagline { font-size: clamp(1.125rem, 2vw, 1.375rem); font-weight: 500; margin-bottom: 16px; }
+.hero-actions { flex-wrap: wrap; margin-block: 24px 16px; }
+.hero-actions > * { width: 100%; justify-content: center; }
+.hero-actions a { text-decoration: none; }
+.social-links { gap: 24px; }
+.social-links a { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; }
+.portrait { order: -1; width: min(100%,360px); margin-inline: auto; }
+.portrait img { background: #000; display: block; width: 100%; height: auto; border: 1px solid var(--border-default); border-radius: 12px; }
+.portrait figcaption, .employer p, .role-tags, .traits, .legend p { color: var(--text-secondary); font: 500 .75rem/1.65 "JetBrains Mono", monospace; }
+.portrait figcaption { margin-top: 8px; }
+.highlights { display: grid; padding-block: 16px; border-top: 1px solid var(--border-default); }
+.highlights li { align-items: flex-start; padding: 16px; gap: 12px; }
+.highlights li + li { border-top: 1px solid var(--border-default); }
+.highlights svg, .achievements svg, .skill-card header svg, .explanation button { color: var(--accent); flex-shrink: 0; }
+.highlights strong, .role-heading h4, .timeline h5 { color: var(--text-primary); font-weight: 500; }
+.highlights p { color: var(--text-secondary); font-size: .9375rem; }
+.about-grid { display: grid; gap: 32px; }
+.about-grid p + p { margin-top: 16px; }
+.traits, .role-tags { display: flex; gap: 8px; flex-wrap: wrap; align-content: start; }
+.traits li, .role-tags li { padding: 2px 8px; border: 1px solid var(--border-default); border-radius: 6px; }
+.experience { background: var(--bg-secondary); }
+.timeline { border-inline-start: 1px solid var(--border-default); margin-inline-start: 5px; }
+.timeline-item { position: relative; display: grid; gap: 12px; padding: 0 0 32px 24px; }
+.timeline-item + .timeline-item { padding-top: 24px; border-top: 1px solid var(--border-default); }
+.employer { position: relative; }
+.employer::before { content: ""; position: absolute; left: -29px; top: .65rem; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+.employer h3 { font: 700 1.75rem/1.25 Manrope, sans-serif; }
+.role-heading { flex-wrap: wrap; }
+.role-heading h4 { font-size: 1.25rem; }
+.role-heading span { font-size: .875rem; color: var(--success); }
+.role-tags { margin-block: 12px 16px; }
+.responsibilities { list-style: disc; padding-inline-start: 20px; }
+.timeline h5 { margin-block: 16px 8px; }
+.achievements li { display: flex; gap: 8px; align-items: baseline; margin-top: 6px; }
+.disclosure { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; margin-top: 12px; color: var(--accent); font-weight: 500; }
+.disclosure[aria-expanded=true] svg { transform: rotate(180deg); }
+.disclosure svg { flex-shrink: 0; }
+.disclosure:hover { text-decoration: underline; }
+.timeline-item[data-expanded=false] .responsibilities, .timeline-item[data-expanded=false] .achievements li:nth-child(n+3) { display: none; }
+.skill-grid { display: grid; align-items: start; gap: 24px; margin-top: 32px; }
+.skill-card { min-width: 0; padding: 20px; border: 1px solid var(--border-default); border-radius: 12px; background: var(--bg-secondary); }
+.category-telecom { border-top: 2px solid var(--accent); }
+.skill-card header { display: flex; align-items: flex-start; gap: 8px; }
+.skill-card header h3 { flex: 1; min-width: 0; font-size: 1.25rem; }
+.skill-card header > span { color: var(--text-secondary); font: 500 .8125rem/1.6 "JetBrains Mono", monospace; }
+.skill-card ul { margin-top: 16px; }
+.skill-card li { display: flex; align-items: baseline; gap: 8px; margin-top: 4px; font-size: .9375rem; }
+.level-marker { display: inline-block; flex: 0 0 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--accent); }
+.level-marker.professional { background: var(--accent); }
+.level-marker.developing { border-style: dashed; }
+.legend { order: -1; background: var(--bg-primary); border-style: dashed; }
+.legend p { border-top: 1px solid var(--border-default); margin-top: 16px; padding-top: 12px; }
+.explanation button { display: inline-grid; vertical-align: middle; place-items: center; width: 28px; height: 28px; }
+.skill-card li { position: relative; }
+.skill-tip { position: absolute; z-index: 2; top: 100%; left: 0; width: 100%; padding: 12px; border: 1px solid var(--border-default); border-radius: 8px; background: var(--surface-elevated); color: var(--text-body); box-shadow: var(--shadow-surface); }
+
+@media (min-width: 768px) {
+  .hero-grid { grid-template-columns: minmax(0,7fr) minmax(0,5fr); gap: 24px; padding-block: 64px; }
+  .portrait { order: 0; width: 100%; }
+  .hero-actions > * { width: auto; }
+  .hero-copy h1 { font-size: 3.5rem; }
+  .highlights, .skill-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .highlights li { border-inline-start: 1px solid var(--border-default); }
+  .highlights li:nth-child(-n+2) { border-top: 0; }
+  .legend { order: 0; }
+  .timeline-item { grid-template-columns: minmax(0,1fr) minmax(0,3fr); gap: 24px; }
+}
+@media (min-width: 1024px) {
+  .hero-grid { padding-block: 80px 48px; }
+  .hero-copy h1 { font-size: clamp(3.5rem,5.3vw,4.75rem); }
+  .portrait { margin-top: 48px; }
+  .hero-status { flex-direction: row; flex-wrap: wrap; gap: 16px; }
+  .highlights, .skill-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .highlights li + li { border-top: 0; }
+  .about-grid { grid-template-columns: minmax(0,3fr) minmax(0,1fr); gap: 48px; }
+  .timeline-item[data-expanded=false] .responsibilities, .timeline-item[data-expanded=false] .achievements li:nth-child(n+3) { display: revert; }
+  .timeline-item[data-expanded=false] .achievements li:nth-child(n+3) { display: flex; }
+  .timeline-item[data-expanded=false] .responsibilities li:nth-child(n+5), .compact-only { display: none; }
+}
+/* Adapt the card columns to the reader's text size as well as the viewport. */
+#skills { container: skills-layout / inline-size; }
+@container skills-layout (width < 64rem) {
+  .skill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container skills-layout (width < 48rem) {
+  .skill-grid { grid-template-columns: minmax(0, 1fr); }
+  .legend { order: -1; }
+}
+.skill-card h3, .skill-card li > span:last-child, .role-tags li, .traits li { overflow-wrap: anywhere; }

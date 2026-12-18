@@ -1,3 +1,4 @@
+import { ProfessionalProfile } from "./components/ProfessionalProfile";
 import { useEffect, useState } from "react";
 import { BackToTop, BrandMark, Navbar, SkipLink } from "./components/Navigation";
 import { Container, SectionHeader, StatusDot } from "./components/Primitives";
@@ -39,13 +40,8 @@ export default function App({ route, base }: { route: RouteDefinition; base: str
     <Navbar route={route} base={base} />
     <main id="main" tabIndex={-1}>
       {route.page === "home" ? <>
-        <Container>
-          <div id="home" className="shell-heading" tabIndex={-1}>
-            <h1><span>{translate(locale, "brand.name")}</span><span className="headline">{translate(locale, "brand.headline").split(/(AI-Assisted|& AI-Assisted)/).map((part, index) =>
-              part.includes("AI-Assisted") ? <span className="headline-phrase" key={index}>{part}</span> : part)}</span></h1>
-          </div>
-        </Container>
-        {sections.map((section) => <section key={section} id={section} tabIndex={-1} className="shell-section">
+        <ProfessionalProfile locale={locale} base={base} />
+        {sections.filter((id) => id !== "about" && id !== "experience" && id !== "skills").map((section) => <section key={section} id={section} tabIndex={-1} className="shell-section">
           <Container><SectionHeader label={translate(locale, `section.${section}.label`)} title={translate(locale, `section.${section}.h2`)} /></Container>
         </section>)}
       </> : <Container>

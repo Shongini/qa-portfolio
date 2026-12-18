@@ -41,8 +41,11 @@ function ThemeToggle({ locale, light, toggle }: { locale: Locale; light: boolean
   </IconButton>;
 }
 
-function CvUnavailable({ locale }: { locale: Locale }) {
-  return <span className="cv-unavailable"><Download size={16} strokeWidth={1.5} aria-hidden="true" />{translate(locale, "ui.cv.unavailable")}</span>;
+export function CvDownload({ locale, base, primary = false }: { locale: Locale; base: string; primary?: boolean }) {
+  const filename = `Dawid-Chryc-CV-${locale.toUpperCase()}.pdf`;
+  return <a className={`button cv-download${primary ? " button-primary" : ""}`} href={`${base}cv/${filename}`} download={filename}>
+    <Download size={16} strokeWidth={1.5} aria-hidden="true" />{translate(locale, primary ? "hero.ctaPrimary" : "ui.cv.download")}
+  </a>;
 }
 
 export function SkipLink({ locale }: { locale: Locale }) {
@@ -60,7 +63,7 @@ function motionBehavior(): ScrollBehavior {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
 }
 
-function MobileDrawer({ locale, children, controls }: { locale: Locale; children: ReactNode; controls: ReactNode }) {
+function MobileDrawer({ locale, base, children, controls }: { locale: Locale; base: string; children: ReactNode; controls: ReactNode }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const close = useRef<HTMLButtonElement>(null);
@@ -103,7 +106,7 @@ function MobileDrawer({ locale, children, controls }: { locale: Locale; children
         </button>
       </div>
       {children}
-      <div className="drawer-controls">{controls}<CvUnavailable locale={locale} /></div>
+      <div className="drawer-controls">{controls}<CvDownload locale={locale} base={base} /></div>
     </dialog>
   </>;
 }
@@ -221,8 +224,8 @@ export function Navbar({ route, base }: NavigationProps) {
     <Container className="header-inner">
       <BrandMark route={route} base={base} />
       {links(false)}
-      <div className="header-controls">{controls}<span className="desktop-cv"><CvUnavailable locale={locale} /></span></div>
-      <MobileDrawer locale={locale} controls={controls}>{links(true)}</MobileDrawer>
+      <div className="header-controls">{controls}<span className="desktop-cv"><CvDownload locale={locale} base={base} /></span></div>
+      <MobileDrawer locale={locale} base={base} controls={controls}>{links(true)}</MobileDrawer>
     </Container>
   </header>;
 }
