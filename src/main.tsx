@@ -5,6 +5,7 @@ import { resolveRoute } from "./routing";
 import "./fonts";
 import "./index.css";
 import "./profile.css";
+import "./home-sections.css";
 
 const root = document.getElementById("root");
 if (!root) throw new Error("Missing portfolio root");

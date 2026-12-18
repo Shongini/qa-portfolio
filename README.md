@@ -1,6 +1,6 @@
 # Dawid Chryc QA Portfolio
 
-The bilingual homepage includes the professional profile, highlights, About, experience timeline and Skills v3 grid. Later homepage sections and the case study are reserved for subsequent phases. Publication assets, final SEO and deployment are pending.
+The bilingual homepage includes the professional profile, highlights, About, experience timeline, Skills v3 grid, projects, approach, certifications, contact and footer. The linked case-study routes are local previews with noindex until Phase 5 is complete. Publication remains pending owner approval, final SEO and deployment verification.
 
 Use Node.js 24.18.0 and npm 11.16.0. Install the committed dependency graph with `npm ci`.
 

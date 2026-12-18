@@ -20,6 +20,7 @@ export function documents(template: string) {
         title,
         description,
         locale: translate(route.locale, "meta.og.locale"),
+        noIndex: route.page === "vela-ai",
         markup: renderToString(<App route={route} base={base} />),
       }),
     };
@@ -37,11 +38,11 @@ export function documents(template: string) {
 }
 
 function fillDocument(template: string, page: {
-  lang: string; title: string; description: string; markup: string; locale?: string; notFound?: boolean;
+  lang: string; title: string; description: string; markup: string; locale?: string; notFound?: boolean; noIndex?: boolean;
 }) {
   const meta = `<meta name="description" content="${escapeHtml(page.description)}">`
     + (page.locale ? `<meta property="og:locale" content="${page.locale}">` : "")
-    + (page.notFound ? '<meta name="robots" content="noindex">' : "");
+    + (page.notFound || page.noIndex ? '<meta name="robots" content="noindex">' : "");
   return template
     .replace('<html lang="en">', `<html lang="${page.lang}">`)
     .replace(/<title>.*?<\/title>/, () => `<title>${escapeHtml(page.title)}</title>${meta}`)

@@ -8,7 +8,7 @@ const base = process.env.VITE_BASE === "/" ? "/" : "/qa-portfolio/";
 const types = new Map([
   [".pdf", "application/pdf"],
   [".html", "text/html; charset=utf-8"], [".css", "text/css"], [".js", "text/javascript"],
-  [".woff2", "font/woff2"], [".woff", "font/woff"], [".svg", "image/svg+xml"], [".avif", "image/avif"], [".webp", "image/webp"], [".jpg", "image/jpeg"],
+  [".woff2", "font/woff2"], [".woff", "font/woff"], [".svg", "image/svg+xml"], [".avif", "image/avif"], [".webp", "image/webp"], [".jpg", "image/jpeg"], [".png", "image/png"],
 ]);
 
 createServer((request, response) => {

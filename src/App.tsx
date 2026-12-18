@@ -1,9 +1,9 @@
 import { ProfessionalProfile } from "./components/ProfessionalProfile";
+import { HomeSections, PortfolioFooter } from "./components/HomeSections";
 import { useEffect, useState } from "react";
-import { BackToTop, BrandMark, Navbar, SkipLink } from "./components/Navigation";
-import { Container, SectionHeader, StatusDot } from "./components/Primitives";
+import { BrandMark, Navbar, SkipLink } from "./components/Navigation";
+import { Container, StatusDot } from "./components/Primitives";
 import { translate } from "./i18n";
-import { sections } from "./navigation";
 import { languageKey, readPreference, resolveNotFoundLocale } from "./preferences";
 import { routeFor, withBase } from "./routing";
 import type { RouteDefinition } from "./routing";
@@ -41,9 +41,7 @@ export default function App({ route, base }: { route: RouteDefinition; base: str
     <main id="main" tabIndex={-1}>
       {route.page === "home" ? <>
         <ProfessionalProfile locale={locale} base={base} />
-        {sections.filter((id) => id !== "about" && id !== "experience" && id !== "skills").map((section) => <section key={section} id={section} tabIndex={-1} className="shell-section">
-          <Container><SectionHeader label={translate(locale, `section.${section}.label`)} title={translate(locale, `section.${section}.h2`)} /></Container>
-        </section>)}
+        <HomeSections locale={locale} base={base} />
       </> : <Container>
         <div className="shell-heading">
           <h1>{translate(locale, "cs.hero.title")}</h1>
@@ -52,12 +50,6 @@ export default function App({ route, base }: { route: RouteDefinition; base: str
         </div>
       </Container>}
     </main>
-    <footer className="site-footer">
-      <Container className="footer-inner">
-        <BrandMark route={route} base={base} />
-        <p>{translate(locale, "brand.headline")}</p>
-        <BackToTop locale={locale} />
-      </Container>
-    </footer>
+    <PortfolioFooter route={route} base={base} />
   </>;
 }
