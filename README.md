@@ -1,6 +1,6 @@
 # Dawid Chryc QA Portfolio
 
-The bilingual homepage includes the professional profile, highlights, About, experience timeline, Skills v3 grid, projects, approach, certifications, contact and footer. The linked case-study routes are local previews with noindex until Phase 5 is complete. Publication remains pending owner approval, final SEO and deployment verification.
+The bilingual homepage includes the professional profile, highlights, About, experience timeline, Skills v3 grid, projects, approach, certifications, contact and footer. The VELA AI case study is implemented in both languages and remains a local review preview with noindex pending publication approval. Publication remains pending owner approval, final SEO and deployment verification.
 
 Use Node.js 24.18.0 and npm 11.16.0. Install the committed dependency graph with `npm ci`.
 

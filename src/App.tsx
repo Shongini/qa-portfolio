@@ -1,8 +1,9 @@
 import { ProfessionalProfile } from "./components/ProfessionalProfile";
+import { VelaCaseStudy } from "./components/VelaCaseStudy";
 import { HomeSections, PortfolioFooter } from "./components/HomeSections";
 import { useEffect, useState } from "react";
 import { BrandMark, Navbar, SkipLink } from "./components/Navigation";
-import { Container, StatusDot } from "./components/Primitives";
+import { Container } from "./components/Primitives";
 import { translate } from "./i18n";
 import { languageKey, readPreference, resolveNotFoundLocale } from "./preferences";
 import { routeFor, withBase } from "./routing";
@@ -42,13 +43,7 @@ export default function App({ route, base }: { route: RouteDefinition; base: str
       {route.page === "home" ? <>
         <ProfessionalProfile locale={locale} base={base} />
         <HomeSections locale={locale} base={base} />
-      </> : <Container>
-        <div className="shell-heading">
-          <h1>{translate(locale, "cs.hero.title")}</h1>
-          <p className="project-status"><StatusDot tone="warning" />{translate(locale, "cs.hero.status")}</p>
-          <a href={withBase(base, routeFor("home", locale), "#projects")}>{translate(locale, "cs.back")}</a>
-        </div>
-      </Container>}
+      </> : <VelaCaseStudy locale={locale} base={base} />}
     </main>
     <PortfolioFooter route={route} base={base} />
   </>;
