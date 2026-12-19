@@ -20,9 +20,10 @@ it("preserves every bilingual competency ID, its category and dictionary order",
   expect(["professional", "familiar", "developing"].map((level) => skills.filter((skill) => skill.level === level).length)).toEqual([59, 9, 4]);
 });
 
-it("preserves all responsibilities, achievements and official titles", () => {
+it("preserves all responsibilities, achievements and localized employment titles", () => {
   expect(roles.map((role) => [role.responsibilities.length, role.achievements.length])).toEqual([[8, 4], [7, 3], [4, 1]]);
-  for (const { id } of roles) expect(resources.pl[`exp.${id}.role`]).toBe(resources.en[`exp.${id}.role`]);
+  expect(roles.map(({ id }) => resources.en[`exp.${id}.role`])).toEqual(["IoT Validation and Test Engineer", "Software Test Engineer", "QA Intern"]);
+  expect(roles.map(({ id }) => resources.pl[`exp.${id}.role`])).toEqual(["Inżynier Walidacji i Testów IoT", "Tester Oprogramowania", "QA Intern"]);
 });
 
 it("formats the approved employment periods in both locales", () => {

@@ -38,7 +38,7 @@ it("blocks a release when a required approved asset is missing", () => {
 
 it("uses the official employment title and only approved public credential and contact links", () => {
   const person = personStructuredData(createSiteConfig("/qa-portfolio/"));
-  expect(person.jobTitle).toBe("Software Test Engineer");
+  expect(person.jobTitle).toBe("IoT Validation and Test Engineer");
   expect(person.sameAs).toEqual(["https://github.com/Shongini", "https://www.linkedin.com/in/dawid-c-2aa79521b/"]);
   expect(person.image).toBe("https://shongini.github.io/qa-portfolio/portraits/dawid-1200.jpg");
   expect(person.hasCredential.name).toBe("ISTQB® Certified Tester Foundation Level");
