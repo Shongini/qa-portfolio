@@ -34,6 +34,11 @@ for (const locale of ["en", "pl"] as const) {
       const copy = resources[locale];
       await page.addInitScript((theme) => { localStorage.setItem("qa-portfolio:theme", theme); }, theme);
       await page.goto(locale === "pl" ? "pl/" : "./");
+      const employmentTitles = page.locator(".timeline-item .role-heading h4");
+      await expect(employmentTitles).toHaveText([copy["exp.tm.role"], copy["exp.cm.role"], copy["exp.zmr.role"]]);
+      await expect(employmentTitles.nth(0)).toHaveAttribute("lang", locale);
+      await expect(employmentTitles.nth(1)).toHaveAttribute("lang", locale);
+      await expect(employmentTitles.nth(2)).toHaveAttribute("lang", "en");
       const portrait = page.locator(".portrait img");
       await portrait.evaluate(async (element: HTMLImageElement) => { await element.decode(); });
       await expect(portrait).toHaveAttribute("alt", copy["hero.portraitAlt"]);

@@ -53,7 +53,7 @@ function TimelineItem({ locale, role }: Localized & { role: (typeof roles)[numbe
   const { id } = role;
   return <article className="timeline-item" data-expanded={expanded}>
     <div className="employer"><h3>{translate(locale, `exp.${id}.company`)}</h3><p>{roleDates(role, locale)}</p></div>
-    <div><div className="role-heading"><h4 lang="en">{translate(locale, `exp.${id}.role`)}</h4>
+    <div><div className="role-heading"><h4 lang={id === "zmr" ? "en" : locale}>{translate(locale, `exp.${id}.role`)}</h4>
       {id === "tm" && <span><StatusDot tone="success" />{translate(locale, "ui.status.current")}</span>}</div>
       <ul className="role-tags">{translate(locale, `exp.${id}.tags`).split(" · ").map((tag) => <li key={tag}>{tag}</li>)}</ul>
       <div id={`details-${id}`}><ul className="responsibilities">{role.responsibilities.map((key) => <li key={key}>{translate(locale, key)}</li>)}</ul>
