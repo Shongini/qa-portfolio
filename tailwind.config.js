@@ -1,25 +1,31 @@
-/** @type {import('tailwindcss').Config} */
 export default {
-  content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
+  content: ["./index.html", "./src/**/*.{ts,tsx}"],
   theme: {
+    screens: { sm: "640px", md: "768px", lg: "1024px", xl: "1280px" },
+    spacing: { 0: "0", 1: "4px", 2: "8px", 3: "12px", 4: "16px", 6: "24px", 8: "32px", 10: "40px", 12: "48px", 16: "64px", 20: "80px", 24: "96px", 30: "120px" },
     extend: {
-      fontFamily: {
-        display: ["Orbitron", "system-ui", "sans-serif"],
-        sans: ["Rajdhani", "system-ui", "sans-serif"],
-        mono: ["Share Tech Mono", "ui-monospace", "monospace"]
-      },
-      colors: {
-        bg: "#070b14",
-        card: "#0f1628",
-        neonBlue: "#22d3ee",
-        neonPurple: "#a855f7",
-        neonGreen: "#00ff9f"
-      },
-      boxShadow: {
-        neon: "0 0 24px rgba(34, 211, 238, 0.35)",
-        purple: "0 0 24px rgba(168, 85, 247, 0.28)"
-      }
-    }
+      colors: Object.fromEntries([
+        "bg-primary",
+        "bg-secondary",
+        "surface-elevated",
+        "surface-hover",
+        "border-default",
+        "accent",
+        "accent-hover",
+        "accent-strong",
+        "accent-strong-hover",
+        "success",
+        "warning",
+        "error",
+        "text-primary",
+        "text-body",
+        "text-secondary",
+        "text-muted",
+      ].map((token) => [token, `var(--${token})`])),
+      maxWidth: { shell: "1200px" },
+      fontFamily: { display: ["Manrope", "system-ui", "sans-serif"], sans: ["Inter", "system-ui", "sans-serif"], mono: ["JetBrains Mono", "monospace"] },
+      borderRadius: { button: "8px", card: "12px", frame: "16px" },
+      boxShadow: { surface: "var(--shadow-surface)" },
+    },
   },
-  plugins: []
 };

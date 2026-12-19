@@ -1,0 +1,50 @@
+import { ProfessionalProfile } from "./components/ProfessionalProfile";
+import { VelaCaseStudy } from "./components/VelaCaseStudy";
+import { HomeSections, PortfolioFooter } from "./components/HomeSections";
+import { useEffect, useState } from "react";
+import { BrandMark, Navbar, SkipLink } from "./components/Navigation";
+import { Container } from "./components/Primitives";
+import { translate } from "./i18n";
+import { languageKey, readPreference, resolveNotFoundLocale } from "./preferences";
+import { routeFor, withBase } from "./routing";
+import type { RouteDefinition } from "./routing";
+
+export function NotFound({ base }: { base: string }) {
+  const [locale, setLocale] = useState<"en" | "pl">("en");
+  useEffect(() => {
+    const preferred = resolveNotFoundLocale(readPreference(languageKey));
+    setLocale(preferred);
+    document.documentElement.lang = preferred;
+    document.title = translate(preferred, "meta.404.title");
+    document.querySelector('meta[name="description"]')?.setAttribute("content", translate(preferred, "404.text"));
+  }, []);
+  return <>
+    <SkipLink locale={locale} />
+    <header className="site-header"><Container className="header-inner"><BrandMark route={routeFor("home", locale)} base={base} /></Container></header>
+    <main id="main" tabIndex={-1} className="not-found">
+      <Container>
+        <h1>{translate(locale, "404.title")}</h1>
+        <p>{translate(locale, "404.text")}</p>
+        <div className="not-found-links">
+          <a lang="en" href={withBase(base, routeFor("home", "en"))}>{translate(locale, "404.homeEn")}</a>
+          <a lang="pl" href={withBase(base, routeFor("home", "pl"))}>{translate(locale, "404.homePl")}</a>
+        </div>
+      </Container>
+    </main>
+  </>;
+}
+
+export default function App({ route, base }: { route: RouteDefinition; base: string }) {
+  const { locale } = route;
+  return <>
+    <SkipLink locale={locale} />
+    <Navbar route={route} base={base} />
+    <main id="main" tabIndex={-1}>
+      {route.page === "home" ? <>
+        <ProfessionalProfile locale={locale} base={base} />
+        <HomeSections locale={locale} base={base} />
+      </> : <VelaCaseStudy locale={locale} base={base} />}
+    </main>
+    <PortfolioFooter route={route} base={base} />
+  </>;
+}
