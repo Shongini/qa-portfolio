@@ -1,6 +1,8 @@
 ﻿name: Portfolio build and Pages release
 
 on:
+  pull_request:
+    branches: [main]
   workflow_dispatch:
     inputs:
       publish:
@@ -57,21 +59,21 @@ jobs:
       - name: Review regression tests
         run: npm run test:e2e
       - name: Build authorized release artifact
-        if: inputs.publish && github.ref == 'refs/heads/main'
+        if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
         run: npm run build:release
       - name: Verify release artifact
-        if: inputs.publish && github.ref == 'refs/heads/main'
+        if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
         env:
           PORTFOLIO_TEST_MODE: release
-        run: npm run test:e2e -- --grep SEO
+        run: npm run test:e2e -- --grep 'SEO|legacy migration'
       - name: Upload approved Pages artifact
-        if: inputs.publish && github.ref == 'refs/heads/main'
+        if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v5
         with:
           path: dist
 
   deploy:
-    if: inputs.publish && github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     permissions:

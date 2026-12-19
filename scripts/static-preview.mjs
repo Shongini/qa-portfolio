@@ -15,7 +15,7 @@ createServer((request, response) => {
   void serve(request.url ?? "/", response).catch(() => {
     response.writeHead(500).end();
   });
-}).listen(4182, "127.0.0.1");
+}).listen(Number(process.env.PORTFOLIO_PREVIEW_PORT ?? 4182), "127.0.0.1");
 
 async function serve(url, response) {
   const { pathname, search } = new URL(url, "http://localhost");

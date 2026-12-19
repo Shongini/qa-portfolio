@@ -36,6 +36,11 @@ await writeFile("dist/robots.txt", site.robots);
 if (site.sitemap) await writeFile("dist/sitemap.xml", site.sitemap);
 else await rm("dist/sitemap.xml", { force: true });
 const allowed = new Set([...approvedPublicAssets, ...site.documents.map(({ path }) => path), "robots.txt", ...(site.sitemap ? ["sitemap.xml"] : [])]);
+// Only the portfolio project scope on a shared Pages origin can be retired here.
+if (site.documents[0].base === "/qa-portfolio/") {
+  await writeFile("dist/sw.js", await readFile("scripts/retire-legacy-worker.js"));
+  allowed.add("sw.js");
+}
 for (const entry of await readdir("dist", { recursive: true, withFileTypes: true })) {
   if (entry.isDirectory()) continue;
   const path = relative("dist", join(entry.parentPath, entry.name)).split(sep).join("/");
