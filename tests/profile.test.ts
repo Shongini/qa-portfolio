@@ -22,8 +22,8 @@ it("preserves every bilingual competency ID, its category and dictionary order",
 
 it("preserves all responsibilities, achievements and localized employment titles", () => {
   expect(roles.map((role) => [role.responsibilities.length, role.achievements.length])).toEqual([[8, 4], [7, 3], [4, 1]]);
-  expect(roles.map(({ id }) => resources.en[`exp.${id}.role`])).toEqual(["IoT Validation and Test Engineer", "Software Test Engineer", "QA Intern"]);
-  expect(roles.map(({ id }) => resources.pl[`exp.${id}.role`])).toEqual(["Inżynier Walidacji i Testów IoT", "Tester Oprogramowania", "QA Intern"]);
+  expect(roles.map(({ id }) => resources.en[`exp.${id}.role`])).toEqual(["IoT Validation and Test Engineer", "Software Test Engineer", "Quality Assurance and Documentation Specialist"]);
+  expect(roles.map(({ id }) => resources.pl[`exp.${id}.role`])).toEqual(["Inżynier Walidacji i Testów IoT", "Tester Oprogramowania", "Specjalista Jakości i Dokumentacji"]);
 });
 
 it("formats the approved employment periods in both locales", () => {
