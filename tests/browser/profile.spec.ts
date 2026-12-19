@@ -38,7 +38,7 @@ for (const locale of ["en", "pl"] as const) {
       await expect(employmentTitles).toHaveText([copy["exp.tm.role"], copy["exp.cm.role"], copy["exp.zmr.role"]]);
       await expect(employmentTitles.nth(0)).toHaveAttribute("lang", locale);
       await expect(employmentTitles.nth(1)).toHaveAttribute("lang", locale);
-      await expect(employmentTitles.nth(2)).toHaveAttribute("lang", "en");
+      await expect(employmentTitles.nth(2)).toHaveAttribute("lang", locale);
       const portrait = page.locator(".portrait img");
       await portrait.evaluate(async (element: HTMLImageElement) => { await element.decode(); });
       await expect(portrait).toHaveAttribute("alt", copy["hero.portraitAlt"]);
