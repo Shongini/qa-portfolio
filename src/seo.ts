@@ -61,7 +61,7 @@ export function personStructuredData(site: SiteConfig) {
     "@context": "https://schema.org",
     "@type": "Person",
     name: "Dawid Chryc",
-    jobTitle: "Software Test Engineer",
+    jobTitle: translate("en", "exp.tm.role"),
     url: absoluteUrl(site, "/"),
     image: absoluteUrl(site, "portraits/dawid-1200.jpg"),
     sameAs: ["https://github.com/Shongini", "https://www.linkedin.com/in/dawid-c-2aa79521b/"],
